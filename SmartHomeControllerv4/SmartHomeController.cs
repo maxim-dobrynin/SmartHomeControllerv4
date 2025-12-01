@@ -59,18 +59,53 @@ public class Program
                 var line = reader.ReadLine();
                 var values = line.Split(',');
 
+                if (values[6].Length == 0)
+                {
+                    values[6] = "0";
+                }
+                
+                
+                if (values[7].Length == 0)
+                {
+                    values[7] = "0";
+                }
+
+                if (values[8].Length == 0)
+                {
+                    values[8] = "0";
+                }
+
                 // read each value into the relevant variable
                 int deviceID = int.Parse(values[0]);
                 string deviceType = values[1];
                 string deviceName = values[2];
-                string birghtness = values[3]; 
+                double brightness = Convert.ToDouble(values[3]); 
                 string colour = values[4];
                 string cameraResolution = values[5];
                 double currentTemp = Convert.ToDouble(values[6]);
                 double targetTemp = Convert.ToDouble(values[7]);
                 int volume = int.Parse(values[8]);
+
+                // Create an instance of Smart device
+                SmartDevice device = null;
+                switch (deviceType)
+                {
+                    case "SmartLight":
+                        device = new SmartLight(deviceID, deviceName, brightness, colour);
+                        break;
+                    case "SmartSecurtiyCamera":
+                        device = new SmartSecurityCamera(deviceID, deviceName, cameraResolution);
+                        break;
+                    case "SmartThermostat":
+                        device = new SmartThermostat(deviceID, deviceName, currentTemp, targetTemp);
+                        break;
+                    case "SmartSpeaker":
+                        device = new SmartSpeaker(deviceID, deviceName, volume);
+                        break;
+                }
             }
         }
+        
     }
     
     public static void MainMenu()
